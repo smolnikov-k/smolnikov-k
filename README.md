@@ -39,7 +39,7 @@
 | [**TenderIndex**](https://tenderindex.ru) | Поисковый и аналитический индекс открытых закупок (`44-ФЗ`, `223-ФЗ`, коммерческие и банкротные ЭТП - `114 000+` процедур) |
 | [**HumanVisit**](https://humanvisit.ru) | Аналитика посещаемости и фильтрация бот-трафика для сайтов |
 | [**seotoolse**](https://seotoolse.ru) | 57 инструментов поисковой аналитики и модуль оптимизации под ИИ-поиск |
-| [**VibeHosting**](https://hostingvibe.ru) | Платформа мгновенной публикации статических сайтов с ИИ-студией, GitHub/ZIP-деплоем и кастомными доменами |
+| [**VibeHosting (ВайбХостинг)**](https://hostingvibe.ru) | Бесплатный хостинг статических сайтов из HTML, ZIP и GitHub с ИИ-студией и кастомными доменами |
 | [**Smolnikov.pro**](https://smolnikov.pro) | Внедрение ИИ-агентов под ключ и корпоративное обучение |
 
 ---
@@ -52,7 +52,6 @@
 | [**SmolnikovResearch/skills**](https://github.com/SmolnikovResearch/skills) | 22 открытых навыка для ИИ-агентов (аудит безопасности, дизайн-системы, браузер, медиа, звонки) |
 | [**smolnikov-k/kivok**](https://github.com/smolnikov-k/kivok) / [**migom**](https://github.com/smolnikov-k/migom) / [**rudecide**](https://github.com/smolnikov-k/rudecide) | Модели быстрых решений и русскоязычный бенчмарк RuDecide |
 | [**smolnikov-k/capy-tg-mcp**](https://github.com/smolnikov-k/capy-tg-mcp) / [**capy-meet-mcp**](https://github.com/smolnikov-k/capy-meet-mcp) | MCP-серверы для Telegram и локальной записи/расшифровки онлайн-встреч |
-| [**smolnikov-k/vibeHost**](https://github.com/smolnikov-k/vibeHost) | Ядро платформы публикации статических сайтов VibeHosting |
 | [**smolnikov-k/AutoSend-Letters-HH**](https://github.com/smolnikov-k/AutoSend-Letters-HH) | Python-инструмент для автоматизации откликов на hh.ru (`25+` звёзд) |
 | [**smolnikov-k/ru-pass**](https://github.com/smolnikov-k/ru-pass) | Профиль и правила раздельной маршрутизации трафика |
 
