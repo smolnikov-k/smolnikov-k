@@ -1,72 +1,37 @@
-<div align="center">
+# Кирилл Смольников
 
-# Кирилл Смольников · Smolnikov Research
+Я основал [Исследовательский центр Смольникова](https://smolnikovresearch.ru/). Разрабатываю ИИ-ассистента [Амели](https://ameliai.ru/ru/) и обучаю модели для работы на русском и татарском языках.
 
-**AI-инженер, архитектор автономных систем и основатель [Исследовательского центра Смольникова](https://smolnikovresearch.ru)**
+[Модели на Hugging Face](https://huggingface.co/smolnikov) · [Код центра](https://github.com/SmolnikovResearch) · [Личный сайт](https://smolnikov.pro/) · [Telegram](https://t.me/Masternobi)
 
-Создаю открытые русскоязычные агентные модели ([Амели](https://huggingface.co/smolnikov/ameli), [Кивок](https://huggingface.co/smolnikov/kivok-0.3b), [Мигом](https://huggingface.co/smolnikov/migom-4b)), платформу ИИ-агентов [CapyAgent](https://capyagent.ru) / [Амели](https://ameliai.ru) и прикладные AI-продукты в продакшене.
+## Локальные модели Ameli
 
-[![Smolnikov Research](https://img.shields.io/badge/Smolnikov%20Research-smolnikovresearch.ru-132534?style=for-the-badge)](https://smolnikovresearch.ru)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-smolnikov-FFD21E?style=for-the-badge&logo=huggingface&logoColor=000)](https://huggingface.co/smolnikov)
-[![Амели](https://img.shields.io/badge/Амели-ameliai.ru-254CD3?style=for-the-badge)](https://ameliai.ru)
-[![GitHub Org](https://img.shields.io/badge/Org-SmolnikovResearch-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SmolnikovResearch)
+Для первого запуска на ноутбуке рекомендую [Ameli 4B](https://huggingface.co/smolnikov/Ameli-4B-GGUF). Файл `Q4_K_M` весит 2,88 ГБ. [Скрипт подбора настроек](https://github.com/smolnikov-k/ameli/blob/main/scripts/ameli_device_profile.py) проверит характеристики компьютера и предложит параметры запуска.
 
-</div>
+- [Ameli Omni](https://huggingface.co/smolnikov/Ameli-Omni-E4B-GGUF) принимает текст, изображения и аудио. Для работы на татарском есть [Tatar Omni](https://huggingface.co/smolnikov/Ameli-Tatar-Omni-E4B-GGUF).
+- [Ameli Trajectory](https://huggingface.co/smolnikov/Ameli-Trajectory-4B-GGUF) проверяет действия агента и подкрепляет выводы цитатами из журнала вызовов.
+- В [репозитории Ameli](https://github.com/smolnikov-k/ameli) собраны команды запуска, сравнение моделей и [результаты тестов](https://github.com/smolnikov-k/ameli/tree/main/benchmarks).
 
----
+## Как агент выбирает действие
 
-### Открытые модели на Hugging Face (`12 000+` скачиваний)
+«Не могу войти в аккаунт». Стоит ли запустить восстановление доступа, проверить оплату или сначала уточнить, что случилось?
 
-Открытые русскоязычные модели с поддержкой инструментов, зрения, аудио и локального запуска на ноутбуке или сервере:
+[Кивок](https://github.com/smolnikov-k/kivok) и [Мигом](https://github.com/smolnikov-k/migom) оценивают вероятность каждого варианта из заданного списка. Для проверки таких решений я опубликовал [набор задач RuDecide](https://huggingface.co/datasets/smolnikov/RuDecide) и [код для подсчёта результатов](https://github.com/smolnikov-k/rudecide).
 
-| Семейство / Модель | Назначение | Ключевые метрики | Ссылка |
-|---|---|---|---|
-| **Ameli-Qwen4-35B-A3B (`v1.1` / `v1.4-soup`)** | Флагманская MoE-модель (`3B` активных, Vision + Tool Calling, `DFlash2`) | `Agent80 98.75%`, `MATH-500 95.8%`, `MGSM-ru 91.6%` | [Hugging Face](https://huggingface.co/smolnikov/Ameli-Qwen4-35B-A3B-GGUF) |
-| **Ameli-Omni-E4B (`v1.0`)** | Компактная мультимодальная модель (`Text + Vision + Audio`, `5.3 GB`) | `Agent80 72/80`, `BFCL 83.3%`, `GSM8K 90.0%` | [Hugging Face](https://huggingface.co/smolnikov/Ameli-Omni-E4B-GGUF) |
-| **Ameli `2B / 4B / 9B / 27B / 35B-A3B`** | Полная линейка локальных агентных GGUF-моделей (`Apache-2.0`) | `Ameli-27B`: `Agent80 96.2%`, `HumanEval 95.7%` | [Коллекция Ameli](https://huggingface.co/collections/smolnikov/ameli-russian-multimodal-agentic-models-6b16ce3c5dc8a72960567fc1) |
-| **Кивок `0.3B` & Мигом `2B / 4B`** | Сверхбыстрые локальные модели маршрутизации и решений (System One) | `0.03-0.05s`, `Мигом 4B`: `RuDecide 83.4` | [Коллекция](https://huggingface.co/collections/smolnikov/kivok-and-migom-6ab7fd5ef820b8ed50997406) |
-| **RuDecide** | Открытый русскоязычный бенчмарк для моделей быстрых решений | `choice / score / yes-no` | [Dataset](https://huggingface.co/datasets/smolnikov/RuDecide) |
+## Инструменты для агентов
 
----
+- [Telegram MCP](https://github.com/smolnikov-k/capy-tg-mcp) ищет сообщения в чатах и готовит сводку непрочитанного. По умолчанию доступно только чтение.
+- [Meet MCP](https://github.com/smolnikov-k/capy-meet-mcp) записывает встречи и локально расшифровывает речь с таймкодами.
+- [Smolnikov Research Skills](https://github.com/SmolnikovResearch/skills) - навыки для работы с браузером, видео и звуком.
 
-### Продукты в продакшене
+<details>
+<summary>Другие проекты</summary>
 
-| Продукт | Описание |
-|---|---|
-| [**Амели**](https://ameliai.ru) | Облачный и локальный ИИ-ассистент с подключением рабочих систем (CRM, 1С, банки, почта, маркетплейсы, мессенджеры) |
-| [**Исследовательский центр Смольникова**](https://smolnikovresearch.ru) | Исследования, бенчмарки, открытые модели, публикации и методология построения ИИ-агентов |
-| [**CapyAgent**](https://capyagent.ru) | Платформа автономных ИИ-агентов для бизнеса и интеграторов (ядро на Go, локальный и серверный контур) |
-| [**TenderIndex**](https://tenderindex.ru) | Поисковый и аналитический индекс открытых закупок (`44-ФЗ`, `223-ФЗ`, коммерческие и банкротные ЭТП - `114 000+` процедур) |
-| [**HumanVisit**](https://humanvisit.ru) | Аналитика посещаемости и фильтрация бот-трафика для сайтов |
-| [**seotoolse**](https://seotoolse.ru) | 57 инструментов поисковой аналитики и модуль оптимизации под ИИ-поиск |
-| [**VibeHosting (ВайбХостинг)**](https://hostingvibe.ru) | Бесплатный хостинг статических сайтов из HTML, ZIP и GitHub с ИИ-студией и кастомными доменами |
-| [**Smolnikov.pro**](https://smolnikov.pro) | Внедрение ИИ-агентов под ключ и корпоративное обучение |
+- [TenderIndex](https://tenderindex.ru/) помогает искать закупки и разбирать документацию.
+- [VibeHosting](https://hostingvibe.ru/) публикует статические сайты из архива или репозитория GitHub.
+- [HumanVisit](https://humanvisit.ru/) выявляет ботов в рекламном трафике. [SEO Tools](https://seotoolse.ru/) помогает проверять сайты и позиции в поиске.
+- [AutoSend-Letters-HH](https://github.com/smolnikov-k/AutoSend-Letters-HH) автоматизирует отклики на вакансии. В [ru-pass](https://github.com/smolnikov-k/ru-pass) собраны правила раздельной маршрутизации трафика.
 
----
+</details>
 
-### Избранный открытый код
-
-| Репозиторий | Назначение |
-|---|---|
-| [**smolnikov-k/ameli**](https://github.com/smolnikov-k/ameli) | Код, рецепты запуска, бенчмарки и документация линейки моделей Ameli |
-| [**SmolnikovResearch/skills**](https://github.com/SmolnikovResearch/skills) | 22 открытых навыка для ИИ-агентов (аудит безопасности, дизайн-системы, браузер, медиа, звонки) |
-| [**smolnikov-k/kivok**](https://github.com/smolnikov-k/kivok) / [**migom**](https://github.com/smolnikov-k/migom) / [**rudecide**](https://github.com/smolnikov-k/rudecide) | Модели быстрых решений и русскоязычный бенчмарк RuDecide |
-| [**smolnikov-k/capy-tg-mcp**](https://github.com/smolnikov-k/capy-tg-mcp) / [**capy-meet-mcp**](https://github.com/smolnikov-k/capy-meet-mcp) | MCP-серверы для Telegram и локальной записи/расшифровки онлайн-встреч |
-| [**smolnikov-k/AutoSend-Letters-HH**](https://github.com/smolnikov-k/AutoSend-Letters-HH) | Python-инструмент для автоматизации откликов на hh.ru (`25+` звёзд) |
-| [**smolnikov-k/ru-pass**](https://github.com/smolnikov-k/ru-pass) | Профиль и правила раздельной маршрутизации трафика |
-
----
-
-### Инженерный стек
-
-`Python` · `Go` · `TypeScript` · `Kotlin` · `FastAPI` · `PostgreSQL` · `Meilisearch` · `Docker` · `Linux` · `llama.cpp / Betelgeuse` · `PyTorch` · `MCP`
-
----
-
-### Контакты
-
-- Сайт центра: [smolnikovresearch.ru](https://smolnikovresearch.ru)
-- Профиль моделей: [huggingface.co/smolnikov](https://huggingface.co/smolnikov)
-- Личный сайт: [kirill.smolnikov.pro](https://kirill.smolnikov.pro)
-- Telegram: [@Masternobi](https://t.me/Masternobi) · Канал: [@kopirajchu](https://t.me/kopirajchu)
-- Почта: [hello@smolnikov.pro](mailto:hello@smolnikov.pro)
+[Написать мне](mailto:hello@smolnikov.pro) · [Канал в Telegram](https://t.me/kopirajchu)
