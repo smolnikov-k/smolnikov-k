@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="32" viewBox="0 0 110 32" role="img" aria-label="TypeScript">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2246"/>
+      <stop offset="100%" stop-color="#111732"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,3)">
+  <rect x="0.5" y="0.5" width="109" height="25" rx="6" fill="url(#bg)" stroke="#324174" stroke-width="1"/>
+  <rect x="8" y="9" width="4" height="4" fill="#6b93e8"/>
+  <rect x="10" y="13" width="4" height="4" fill="#6b93e8" fill-opacity="0.65"/>
+  <text x="64.0" y="17" fill="#eef4ff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle">TypeScript</text>
+  </g>
+</svg>
